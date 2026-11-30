@@ -1,8 +1,9 @@
-node_modules
-dist
-target
 .git
-.env
-.env.*
+.gitignore
+README.md
 **/node_modules
 **/target
+**/.DS_Store
+**/.vscode
+**/.idea
+*.log
