@@ -23,7 +23,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 
 @RestController
-@RequestMapping("/api/roles")
+@RequestMapping("/api/v1/roles")
 @Tag(name = "Rol", description = "CRUD de roles de usuario")
 public class RolController {
     @Autowired
@@ -35,7 +35,7 @@ public class RolController {
         return ResponseEntity.ok(rolService.obtenerTodos());
     }
 
-    @Operation(summary = "Buscar rol por ID", description = "Devuelve un rol según su identificador")
+    @Operation(summary = "Buscar rol por ID", description = "Devuelve un rol segÃºn su identificador")
     @GetMapping("/{id}")
     public ResponseEntity<RolDTO> buscarPorId(@PathVariable Integer id) {
         return ResponseEntity.ok(rolService.buscarPorId(id));
@@ -53,7 +53,7 @@ public class RolController {
         return ResponseEntity.ok(rolService.actualizarRoles(id, rol));
     }
 
-    @Operation(summary = "Eliminar rol", description = "Elimina un rol según su identificador")
+    @Operation(summary = "Eliminar rol", description = "Elimina un rol segÃºn su identificador")
     @DeleteMapping("/{id}")
     public ResponseEntity<String> eliminar(@PathVariable Integer id) {
         return ResponseEntity.ok(rolService.eliminar(id));

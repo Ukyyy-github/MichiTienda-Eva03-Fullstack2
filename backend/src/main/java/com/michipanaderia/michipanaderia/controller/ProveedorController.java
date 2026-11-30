@@ -23,7 +23,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 
 @RestController
-@RequestMapping("/api/proveedores")
+@RequestMapping("/api/v1/proveedores")
 @Tag(name = "Proveedor", description = "CRUD de proveedores de insumos")
 public class ProveedorController {
 
@@ -36,7 +36,7 @@ public class ProveedorController {
         return ResponseEntity.ok(proveedorService.obtenerTodos());
     }
 
-    @Operation(summary = "Buscar proveedor por ID", description = "Devuelve un proveedor según su identificador")
+    @Operation(summary = "Buscar proveedor por ID", description = "Devuelve un proveedor segÃºn su identificador")
     @GetMapping("/{id}")
     public ResponseEntity<ProveedorDTO> buscarPorId(@PathVariable Integer id) {
         return ResponseEntity.ok(proveedorService.buscarPorId(id));
@@ -54,7 +54,7 @@ public class ProveedorController {
         return ResponseEntity.ok(proveedorService.actualizarProveedores(id, proveedor));
     }
 
-    @Operation(summary = "Eliminar proveedor", description = "Elimina un proveedor según su identificador")
+    @Operation(summary = "Eliminar proveedor", description = "Elimina un proveedor segÃºn su identificador")
     @DeleteMapping("/{id}")
     public ResponseEntity<String> eliminar(@PathVariable Integer id) {
         return ResponseEntity.ok(proveedorService.eliminar(id));
