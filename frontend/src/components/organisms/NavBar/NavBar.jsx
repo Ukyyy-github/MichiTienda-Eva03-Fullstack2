@@ -1,17 +1,17 @@
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useCart } from '../../../context/CartContext';
 import { useAuth } from '../../../context/AuthContext';
+import { ROLES } from '../../../services/roles';
 
 export function Navbar() {
   const { totalItems } = useCart();
-  const { user, isAuthenticated, logout } = useAuth();
+  const { usuario, logout } = useAuth();
   const navigate = useNavigate();
 
-  const isLoggedIn = isAuthenticated || localStorage.getItem('isLoggedIn') === 'true';
-  const rawRole = (user?.rol || user?.role || localStorage.getItem('userRole') || '').toUpperCase();
-  const isAdmin = rawRole.includes('ADMIN');
-  const isVendedor = rawRole.includes('VENDEDOR');
-  const displayName = user?.nombre || user?.username || user?.email;
+  const isLoggedIn = Boolean(usuario);
+  const isAdmin = usuario?.rol === ROLES.ADMIN;
+  const isVendedor = usuario?.rol === ROLES.VENDEDOR;
+  const displayName = usuario?.nombre || usuario?.username || usuario?.email;
 
   const handleLogout = () => {
     if (logout) logout();
@@ -23,6 +23,7 @@ export function Navbar() {
   return (
     <header id="header" className="site-header">
       <div className="site-header-inner">
+        {/* Fila superior: eslogan + sesión y roles */}
         <div className="user-access">
           <span className="header-tagline">🥐 Panadería artesanal con cariño gatuno</span>
 
@@ -33,7 +34,7 @@ export function Navbar() {
               </Link>
             )}
 
-            {isLoggedIn && (isVendedor || isAdmin) && (
+            {isLoggedIn && isVendedor && (
               <Link to="/vendedor" className="btn-admin btn-vendedor">
                 🧾 Panel Vendedor
               </Link>
@@ -58,6 +59,7 @@ export function Navbar() {
           </div>
         </div>
 
+        {/* Fila principal: Marca + Navegación + Carrito */}
         <div className="header-main-row">
           <Link to="/" className="brand-link">
             <span className="brand-badge" aria-hidden="true">🐱</span>
