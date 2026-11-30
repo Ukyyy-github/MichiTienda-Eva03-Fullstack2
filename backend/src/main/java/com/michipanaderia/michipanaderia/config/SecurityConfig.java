@@ -48,6 +48,7 @@ public class SecurityConfig {
                         .requestMatchers("/actuator/health", "/actuator/health/**").permitAll() 
                         .requestMatchers("/api/auth/**").permitAll()
                         .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll()
+                        .requestMatchers("/", "/index.html", "/assets/**","/*.js", "/*.css", "/*.ico", "/*.svg", "/*.png", "/*.jpg", "/*.webp","/{path:[^\\.]*}").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/productos/**", "/api/categorias/**",
                                 "/api/locales/**", "/api/redes/**").permitAll()
                         .requestMatchers("/api/boletas/**", "/api/detalles-boleta/**")
