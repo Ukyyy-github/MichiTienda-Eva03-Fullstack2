@@ -14,7 +14,9 @@ export function AdminProductTable({ productos, onEdit, onDelete }) {
             <th>ID</th>
             <th>Imagen</th>
             <th>Nombre</th>
+            <th>Categoría</th>
             <th>Precio</th>
+            <th>Stock</th>
             <th>Acciones</th>
           </tr>
         </thead>
@@ -23,13 +25,16 @@ export function AdminProductTable({ productos, onEdit, onDelete }) {
             <tr key={prod.id}>
               <td>{prod.id}</td>
               <td>
-                <img src={prod.img} alt={prod.nombre} style={{ width: '50px', height: '50px', objectFit: 'cover' }} />
+                <img src={prod.img} alt={prod.nombre}
+                  style={{ width: '50px', height: '50px', objectFit: 'cover' }} />
               </td>
               <td>{prod.nombre}</td>
-              <td>${prod.precio.toLocaleString()}</td>
+              <td>{prod.nombreCategoria}</td>
+              <td>${Number(prod.precio).toLocaleString('es-CL')}</td>
+              <td>{prod.stock}</td>
               <td>
                 <Button onClick={() => onEdit(prod)}>Editar</Button>{' '}
-                <Button variant="danger" onClick={() => onDelete(prod.id)}>Eliminar</Button>
+                <Button variant="danger" onClick={() => onDelete(prod)}>Eliminar</Button>
               </td>
             </tr>
           ))}

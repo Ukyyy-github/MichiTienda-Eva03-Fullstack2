@@ -1,4 +1,5 @@
 import { Button } from '../../atoms/Button/Button';
+import { etiquetaRol } from '../../../services/roles';
 
 export function AdminUserTable({ usuarios, onDeleteUser }) {
   return (
@@ -27,13 +28,11 @@ export function AdminUserTable({ usuarios, onDeleteUser }) {
             usuarios.map((usr) => (
               <tr key={usr.id}>
                 <td>#{usr.id}</td>
-                <td>{usr.nombre}</td>
+                <td>{usr.nombre} {usr.apellido}</td>
                 <td>{usr.email}</td>
-                <td>{usr.rol}</td>
+                <td>{etiquetaRol(usr.nombreRol)}</td>
                 <td className="table-acciones">
-                  <Button variant="danger" onClick={() => onDeleteUser(usr.id)}>
-                    Eliminar
-                  </Button>
+                  <Button variant="danger" onClick={() => onDeleteUser(usr)}>Eliminar</Button>
                 </td>
               </tr>
             ))

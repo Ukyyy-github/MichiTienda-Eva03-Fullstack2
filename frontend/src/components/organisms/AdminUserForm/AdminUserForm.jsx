@@ -1,25 +1,26 @@
 import { useState } from 'react';
 import { Button } from '../../atoms/Button/Button';
+import { etiquetaRol } from '../../../services/roles';
 
-export function AdminUserForm({ onAddUser }) {
-  const [nombre, setNombre] = useState('');
-  const [email, setEmail] = useState('');
-  const [rol, setRol] = useState('Cliente');
+const VACIO = { nombre: '', apellido: '', email: '', password: '', telefono: '', direccion: '', idRol: '' };
 
-  const handleSubmit = (e) => {
+export function AdminUserForm({ roles, onAddUser }) {
+  const [f, setF] = useState(VACIO);
+
+  const cambiar = (e) => setF({ ...f, [e.target.name]: e.target.value });
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!nombre.trim() || !email.trim()) return;
-
-    onAddUser({
-      nombre,
-      email,
-      rol
+    const ok = await onAddUser({
+      nombre: f.nombre.trim(),
+      apellido: f.apellido.trim(),
+      email: f.email.trim().toLowerCase(),
+      password: f.password,
+      telefono: f.telefono.trim() || null,
+      direccion: f.direccion.trim() || null,
+      rol: { id: Number(f.idRol) }
     });
-
-    setNombre('');
-    setEmail('');
-    setRol('Cliente');
-    alert('¡Usuario agregado con éxito! 🐾');
+    if (ok) setF(VACIO);
   };
 
   return (
@@ -27,41 +28,36 @@ export function AdminUserForm({ onAddUser }) {
       <h2>Nuevo Usuario</h2>
       <form onSubmit={handleSubmit} className="admin-forma">
         <div className="forma-grupo">
-          <label htmlFor="nombre-usuario">Nombre Completo:</label>
-          <input
-            type="text"
-            id="nombre-usuario"
-            placeholder="Ej. Pedro Michi"
-            value={nombre}
-            onChange={(e) => setNombre(e.target.value)}
-            required
-          />
+          <label htmlFor="nombre-usuario">Nombre:</label>
+          <input id="nombre-usuario" name="nombre" type="text" value={f.nombre} onChange={cambiar} required />
         </div>
-
+        <div className="forma-grupo">
+          <label htmlFor="apellido-usuario">Apellido:</label>
+          <input id="apellido-usuario" name="apellido" type="text" value={f.apellido} onChange={cambiar} required />
+        </div>
         <div className="forma-grupo">
           <label htmlFor="email-usuario">Correo Electrónico:</label>
-          <input
-            type="email"
-            id="email-usuario"
-            placeholder="correo@ejemplo.com"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
+          <input id="email-usuario" name="email" type="email" placeholder="correo@ejemplo.com"
+            value={f.email} onChange={cambiar} required />
         </div>
-
+        <div className="forma-grupo">
+          <label htmlFor="password-usuario">Contraseña (mínimo 6):</label>
+          <input id="password-usuario" name="password" type="password" minLength={6}
+            value={f.password} onChange={cambiar} required />
+        </div>
+        <div className="forma-grupo">
+          <label htmlFor="telefono-usuario">Teléfono (opcional):</label>
+          <input id="telefono-usuario" name="telefono" type="text" value={f.telefono} onChange={cambiar} />
+        </div>
         <div className="forma-grupo">
           <label htmlFor="rol-usuario">Rol de Usuario:</label>
-          <select
-            id="rol-usuario"
-            value={rol}
-            onChange={(e) => setRol(e.target.value)}
-          >
-            <option value="Cliente">Cliente</option>
-            <option value="Administrador">Administrador</option>
+          <select id="rol-usuario" name="idRol" value={f.idRol} onChange={cambiar} required>
+            <option value="">Selecciona un rol</option>
+            {roles.map((r) => (
+              <option key={r.id} value={r.id}>{etiquetaRol(r.nombre)}</option>
+            ))}
           </select>
         </div>
-
         <div className="acciones-forma">
           <Button type="submit">Guardar Usuario</Button>
         </div>
