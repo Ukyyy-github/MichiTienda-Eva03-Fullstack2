@@ -3,6 +3,8 @@
 AplicaciÃ³n web de tienda online con **frontend React (Vite)** y **backend Spring Boot** conectado a **PostgreSQL en Neon**.
 Ambos se despliegan juntos en **un solo servicio de Render** (el backend sirve el frontend compilado).
 
+Link desde Vercel: https://michitienda-cl.vercel.app/
+
 ## Estructura
 
 ```
