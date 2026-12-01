@@ -27,8 +27,8 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 
 @RestController
-@RequestMapping("/api/auth")
-@Tag(name = "Autenticación", description = "Login, registro y renovación de token")
+@RequestMapping("/api/v1/auth")
+@Tag(name = "AutenticaciÃ³n", description = "Login, registro y renovaciÃ³n de token")
 public class AuthController {
 
     @Autowired
@@ -46,26 +46,26 @@ public class AuthController {
     @Autowired
     private UsuarioService usuarioService;
 
-    @Operation(summary = "Iniciar sesión", description = "Valida email y contraseña y devuelve un token de acceso y uno de renovación")
+    @Operation(summary = "Iniciar sesiÃ³n", description = "Valida email y contraseÃ±a y devuelve un token de acceso y uno de renovaciÃ³n")
     @PostMapping("/login")
     public ResponseEntity<?> login(@Valid @RequestBody LoginRequest request) {
         try {
             authenticationManager.authenticate(
                     new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword()));
         } catch (AuthenticationException e) {
-            return new ResponseEntity<>("Email o contraseña incorrectos", HttpStatus.UNAUTHORIZED);
+            return new ResponseEntity<>("Email o contraseÃ±a incorrectos", HttpStatus.UNAUTHORIZED);
         }
         Usuario usuario = usuarioRepository.findByEmail(request.getEmail())
-                .orElseThrow(() -> new RuntimeException("¡Usuario no encontrado!"));
+                .orElseThrow(() -> new RuntimeException("Â¡Usuario no encontrado!"));
         return new ResponseEntity<>(crearRespuesta(usuario), HttpStatus.OK);
     }
 
-    @Operation(summary = "Registrar cliente", description = "Crea un usuario nuevo siempre con rol ROLE_CLIENTE y la contraseña encriptada")
+    @Operation(summary = "Registrar cliente", description = "Crea un usuario nuevo siempre con rol ROLE_CLIENTE y la contraseÃ±a encriptada")
     @PostMapping("/register")
     public ResponseEntity<?> registrar(@Valid @RequestBody RegisterRequest request) {
         try {
             Rol rolCliente = rolRepository.findByNombre("ROLE_CLIENTE")
-                    .orElseThrow(() -> new RuntimeException("¡No existe el rol ROLE_CLIENTE!"));
+                    .orElseThrow(() -> new RuntimeException("Â¡No existe el rol ROLE_CLIENTE!"));
 
             Usuario usuario = new Usuario();
             usuario.setNombre(request.getNombre());
@@ -83,16 +83,16 @@ public class AuthController {
         }
     }
 
-    @Operation(summary = "Renovar token", description = "Recibe el token de renovación y devuelve un par de tokens nuevo")
+    @Operation(summary = "Renovar token", description = "Recibe el token de renovaciÃ³n y devuelve un par de tokens nuevo")
     @PostMapping("/refresh")
     public ResponseEntity<?> renovar(@Valid @RequestBody RefreshRequest request) {
         String token = request.getRefreshToken();
         if (!jwtUtil.validarToken(token) || !jwtUtil.esRefreshToken(token)) {
-            return new ResponseEntity<>("Refresh token inválido o expirado", HttpStatus.UNAUTHORIZED);
+            return new ResponseEntity<>("Refresh token invÃ¡lido o expirado", HttpStatus.UNAUTHORIZED);
         }
         Usuario usuario = usuarioRepository.findByEmail(jwtUtil.extraerEmail(token)).orElse(null);
         if (usuario == null) {
-            return new ResponseEntity<>("Refresh token inválido o expirado", HttpStatus.UNAUTHORIZED);
+            return new ResponseEntity<>("Refresh token invÃ¡lido o expirado", HttpStatus.UNAUTHORIZED);
         }
         return new ResponseEntity<>(crearRespuesta(usuario), HttpStatus.OK);
     }
@@ -104,6 +104,8 @@ public class AuthController {
                 jwtUtil.generarRefreshToken(usuario.getEmail(), rol),
                 "Bearer",
                 usuario.getEmail(),
-                rol);
+                rol,
+                usuario.getId(),
+                usuario.getNombre());
     }
 }

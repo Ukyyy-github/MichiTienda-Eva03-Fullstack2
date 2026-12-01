@@ -13,4 +13,6 @@ public class AuthResponse {
     private String tipo;
     private String email;
     private String rol;
+    private Integer id;
+    private String nombre;
 }

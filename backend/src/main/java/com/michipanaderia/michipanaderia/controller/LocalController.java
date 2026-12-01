@@ -23,8 +23,8 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 
 @RestController
-@RequestMapping("/api/locales")
-@Tag(name = "Local", description = "CRUD de locales de la panadería")
+@RequestMapping("/api/v1/locales")
+@Tag(name = "Local", description = "CRUD de locales de la panaderÃ­a")
 public class LocalController {
 
     @Autowired
@@ -36,13 +36,13 @@ public class LocalController {
         return ResponseEntity.ok(localService.obtenerTodos());
     }
 
-    @Operation(summary = "Buscar local por ID", description = "Devuelve un local según su identificador")
+    @Operation(summary = "Buscar local por ID", description = "Devuelve un local segÃºn su identificador")
     @GetMapping("/{id}")
     public ResponseEntity<LocalDTO> buscarPorId(@PathVariable Integer id) {
         return ResponseEntity.ok(localService.buscarPorId(id));
     }
 
-    @Operation(summary = "Crear local", description = "Registra un local nuevo con su dirección y horario")
+    @Operation(summary = "Crear local", description = "Registra un local nuevo con su direcciÃ³n y horario")
     @PostMapping
     public ResponseEntity<Local> guardar(@Valid @RequestBody Local local) {
         return ResponseEntity.status(HttpStatus.CREATED).body(localService.guardarLocal(local));
@@ -54,7 +54,7 @@ public class LocalController {
         return ResponseEntity.ok(localService.actualizarLocales(id, local));
     }
 
-    @Operation(summary = "Eliminar local", description = "Elimina un local según su identificador")
+    @Operation(summary = "Eliminar local", description = "Elimina un local segÃºn su identificador")
     @DeleteMapping("/{id}")
     public ResponseEntity<String> eliminar(@PathVariable Integer id) {
         return ResponseEntity.ok(localService.eliminar(id));
