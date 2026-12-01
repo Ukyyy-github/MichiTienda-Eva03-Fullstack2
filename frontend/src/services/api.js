@@ -1,7 +1,5 @@
 import { getSession, saveSession, clearSession, isExpired } from './session';
 
-// En producción (Render) front y back salen del mismo servicio: URL relativa.
-// En desarrollo, vite.config.js redirige /api a http://localhost:8080.
 const BASE = `${import.meta.env.VITE_API_URL ?? ''}/api/v1`;
 
 const cerrarSesion = () => {
@@ -34,7 +32,6 @@ async function leerRespuesta(res) {
   return datos;
 }
 
-// Renueva el access token con el refresh token (una sola petición aunque haya varias en paralelo).
 let renovando = null;
 export function renovarSesion() {
   const sesion = getSession();
@@ -57,8 +54,6 @@ export function renovarSesion() {
   return renovando;
 }
 
-// Todas las llamadas pasan por aquí: agrega el header Authorization: Bearer <token>
-// y, si el token venció, lo renueva antes de enviar.
 async function request(ruta, { method = 'GET', body, auth = true } = {}) {
   const enviar = (token) =>
     fetch(`${BASE}${ruta}`, {

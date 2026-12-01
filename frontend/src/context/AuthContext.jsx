@@ -6,9 +6,8 @@ const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
   const [usuario, setUsuario] = useState(null);
-  const [cargando, setCargando] = useState(true); // true mientras se restaura la sesión
+  const [cargando, setCargando] = useState(true); 
 
-  // Al cargar o recargar la página se recupera la sesión guardada.
   useEffect(() => {
     let activo = true;
 
@@ -19,7 +18,7 @@ export function AuthProvider({ children }) {
         if (activo) setUsuario(guardada.usuario);
       } else if (guardada?.refreshToken && !isExpired(guardada.refreshToken, 0)) {
         try {
-          await renovarSesion(); // access token vencido: se renueva con el refresh token
+          await renovarSesion(); 
           if (activo) setUsuario(getSession()?.usuario ?? null);
         } catch {
           clearSession();
@@ -32,7 +31,6 @@ export function AuthProvider({ children }) {
 
     restaurar();
 
-    // api.js avisa cuando la sesión ya no se puede renovar
     const alCerrar = () => setUsuario(null);
     window.addEventListener('auth:logout', alCerrar);
     return () => {
@@ -69,5 +67,4 @@ export function AuthProvider({ children }) {
   );
 }
 
-// eslint-disable-next-line react-refresh/only-export-components
 export const useAuth = () => useContext(AuthContext);

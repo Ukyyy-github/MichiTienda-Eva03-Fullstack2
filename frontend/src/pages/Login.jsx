@@ -15,7 +15,6 @@ export function Login() {
   const [mensaje, setMensaje] = useState('');
   const [ingresando, setIngresando] = useState(false);
 
-  // Si ya hay una sesión activa no tiene sentido ver el login
   if (usuario && !ingresando) {
     return <Navigate to={rutaInicio(usuario.rol)} replace />;
   }
@@ -36,7 +35,7 @@ export function Login() {
 
     setIngresando(true);
     try {
-      // Llama a POST /api/v1/auth/login; el backend responde con el JWT y el rol
+
       const datos = await login(formData.email.trim().toLowerCase(), formData.password);
 
       setMensaje(
